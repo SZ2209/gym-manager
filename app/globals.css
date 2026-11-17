@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --background: #f7f8fc;
+  --foreground: #202438;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: Consolas, monospace;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid #8b5cf6;
+  outline-offset: 4px;
+}
+
+.mobile-navigation summary::-webkit-details-marker { display: none; }
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 50; padding: 12px 20px; background: white; border-radius: 8px; }
+.skip-link:focus { top: 16px; }
+
+
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  --background: #0b1120;
+  --foreground: #e8edf5;
+  color-scheme: dark;
+}
+/* Sistemsku temu primijeni i kada je JavaScript isključen. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { --background: #0b1120; --foreground: #e8edf5; color-scheme: dark; }
+}
+:root[data-theme-ready="true"] body,
+:root[data-theme-ready="true"] body :where(header, aside, section, article, nav, a, button, select, span, p, div, th, td) {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+.theme-moon { display: none; }
+[data-theme="dark"] .theme-sun { display: none; }
+[data-theme="dark"] .theme-moon { display: block; }
+[data-theme="dark"] .skip-link { background: #0f172a; }
+select option { background: var(--background); color: var(--foreground); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme-ready="true"] body, :root[data-theme-ready="true"] body * { transition: none; }
+}
