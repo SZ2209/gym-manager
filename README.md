@@ -1,6 +1,6 @@
 # Gym Manager
 
-Web aplikacija za vođenje teretane (Fit Studio DV): raspored treninga, klijenti, članarine, smjene trenera i portal za članove.
+Web aplikacija za vođenje teretane raspored treninga, klijenti, članarine, smjene trenera i portal za članove.
 
 ## Tehnologije
 
