@@ -1,5 +1,38 @@
-import { Icon } from "./ui-icon";
-import { dashboardSummary } from "../data/dashboard";
-export function DashboardAside() { return (
-            <div className="space-y-6"><section className="rounded-2xl bg-violet-600 p-6 text-white" aria-labelledby="napredak"><span className="mb-6 flex size-10 items-center justify-center rounded-xl bg-white/15"><Icon name="gym" /></span><h2 id="napredak" className="text-lg font-semibold">Dobar ritam, odličan dan.</h2><p className="mt-2 text-sm leading-6 text-violet-100">Već ste odradili dvije trećine današnjeg rasporeda. Samo tako nastavite!</p><div className="mt-6 flex justify-between text-xs"><span>Odrađeni termini</span><span className="font-semibold">{dashboardSummary.completed} / {dashboardSummary.total}</span></div><div role="progressbar" aria-label="Odrađeni današnji termini" aria-valuenow={dashboardSummary.completed} aria-valuemin={0} aria-valuemax={dashboardSummary.total} className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/20"><div className="h-full rounded-full bg-white" style={{ width: `${dashboardSummary.completed / dashboardSummary.total * 100}%` }} /></div></section><section className="rounded-2xl border border-slate-200/80 dark:border-slate-700/80 bg-white dark:bg-slate-900 p-6" aria-labelledby="podsjetnici"><h2 id="podsjetnici" className="font-semibold">Vrijedi obratiti pozornost</h2><div className="mt-5 flex gap-3"><span className="mt-0.5 text-orange-500"><Icon name="card" /></span><div><p className="text-xs font-semibold">{dashboardSummary.unpaidMemberships} članarina čeka uplatu</p><p className="mt-1.5 text-xs leading-5 text-slate-500 dark:text-slate-300">Ukupan iznos nenaplaćenih članarina je {dashboardSummary.unpaidAmount}.</p></div></div><div className="mt-5 flex gap-3 border-t border-slate-100 dark:border-slate-800 pt-5"><span className="mt-0.5 text-violet-500"><Icon name="users" /></span><div><p className="text-xs font-semibold">Zajednica raste</p><p className="mt-1.5 text-xs leading-5 text-slate-500 dark:text-slate-300">{dashboardSummary.newClients} novih klijenata pridružilo se vašoj teretani ovog mjeseca.</p></div></div></section></div>
-); }
+import Link from "next/link";
+import { trainerLabel } from "../data/dashboard";
+import { trainingLabels, type Occurrence } from "../kalendar/calendar";
+import type { Shift } from "../raspored-trenera/schedule";
+
+export function DashboardAside({ next, shifts, names, shiftsAvailable, scheduleAvailable }: {
+  next?: Occurrence; shifts: Shift[]; names: Map<string, string>; shiftsAvailable: boolean; scheduleAvailable: boolean;
+}) {
+  return (
+    <aside className="space-y-4" aria-label="Današnji treneri i idući termin">
+      <section className="rounded-2xl bg-blue-200 p-5 text-blue-950 dark:bg-blue-300" aria-labelledby="sljedeci-termin">
+        <h2 id="sljedeci-termin" className="font-semibold">Sljedeći termin</h2>
+        {next ? <>
+          <p className="mt-3 text-3xl font-semibold tabular-nums">{next.start_time.slice(0, 5)}</p>
+          <p className="mt-1 text-sm text-blue-950">{trainingLabels[next.kind]}</p>
+          {(shiftsAvailable || next.trainer_id) && <p className="mt-1 text-sm text-blue-950">{trainerLabel(next, names)}</p>}
+        </> : <p className="mt-2 text-sm text-blue-950">{scheduleAvailable ? "Danas nema nadolazećih termina." : "Raspored nije dostupan."}</p>}
+      </section>
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900" aria-labelledby="danasnje-smjene">
+        <h2 id="danasnje-smjene" className="font-semibold">Današnje smjene</h2>
+        {!shiftsAvailable ? <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Smjene nisu dostupne.</p>
+          : shifts.length ? (
+            <ul className="mt-2 divide-y divide-slate-200 text-sm dark:divide-slate-700">
+              {shifts.map((shift) => (
+                <li key={shift.id} className="flex flex-wrap justify-between gap-2 py-2">
+                  <span className="font-medium">{names.get(shift.trainer_id) ?? "Trener"}</span>
+                  <span className="tabular-nums text-slate-600 dark:text-slate-300">{shift.start_time.slice(0, 5)}–{shift.end_time.slice(0, 5)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">Danas nema smjena.</p>}
+        <Link href="/raspored-trenera" className="mt-3 inline-block text-sm font-semibold text-blue-700 underline underline-offset-2 dark:text-blue-300">
+          Otvori raspored trenera
+        </Link>
+      </section>
+    </aside>
+  );
+}

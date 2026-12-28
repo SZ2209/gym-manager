@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { themeInitScript } from "./lib/theme";
-import { AppShell } from "./components/app-shell";
 
 export const metadata: Metadata = {
   title: "Gym Manager | Nadzorna ploča",
@@ -11,8 +10,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="hr" className="h-full antialiased" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>
-      <body className="min-h-full"><AppShell>{children}</AppShell></body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="min-h-full">{children}</body>
     </html>
   );
 }
