@@ -2,7 +2,9 @@
 
 Web aplikacija za vođenje teretane raspored treninga, klijenti, članarine, smjene trenera i portal za članove.
 
-Produkcija: https://gym-manager-taupe.vercel.app
+Live Demo: https://gym-manager-taupe.vercel.app
+
+Credentials: `xyz@yahoo.com` / `lozinka`
 
 ## Tehnologije
 
