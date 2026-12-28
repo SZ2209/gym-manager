@@ -2,6 +2,8 @@
 
 Web aplikacija za vođenje teretane raspored treninga, klijenti, članarine, smjene trenera i portal za članove.
 
+Produkcija: https://gym-manager-taupe.vercel.app
+
 ## Tehnologije
 
 - Next.js 16 (App Router), React 19
@@ -41,6 +43,7 @@ npm install
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
 SUPABASE_SECRET_KEY=...
+PORTAL_PASSWORD_ENCRYPTION_KEY=...
 ```
 
 (`SUPABASE_SECRET_KEY` ili `SUPABASE_SERVICE_ROLE_KEY` koristi se isključivo na serveru za izradu korisničkih računa klijentskog portala.)
